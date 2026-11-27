@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vinayak Collection | Women & Kids Fashion</title>
+    <meta name="description"
+        content="Explore everyday elegance, ethnic favourites, kidswear and essentials at Vinayak Collection.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="announcement">A little tradition. A little today. <span>Women & Kids Fashion</span></div>
+    <header class="header" id="top">
+        <div class="header-main wrap">
+            <div class="header-left"><a href="#story">Our story</a><a href="https://instagram.com/" target="_blank"
+                    rel="noopener">Instagram ↗</a></div><a class="brand" href="#top"><span
+                    class="brand-mark">VC</span><span>VINAYAK<small>COLLECTION</small></span></a>
+            <div class="header-actions"><button aria-label="Search" id="searchButton">⌕</button><button
+                    aria-label="Wishlist" id="wishButton">♡ <sup id="wishCount">0</sup></button><button
+                    aria-label="Shopping bag" id="cartButton">♧ <sup id="cartCount">0</sup>
+                </button>{% if user %}
+                <span class="user-pill">Hi, {{ user.name.split()[0] }}</span>
+                <a href="{{ url_for('logout') }}" class="auth-link">Sign out</a>
+                {% else %}
+                <a href="{{ url_for('auth_page') }}" class="auth-link">Sign in</a>
+                {% endif %}
+                <button class="mobile-menu" id="menuButton" aria-label="Menu">☰</button>
+                <button class="mobile-menu" id="menuButton" aria-label="Menu">☰</button>
+            </div>
+        </div>
+        <nav class="nav" id="nav"><a href="#top">Home</a><a href="#shop">Shop all</a><a href="#shop"
+                data-filter="Kurti sets">Kurti sets</a><a href="#shop" data-filter="Co-ord sets">Co-ord sets</a><a
+                href="#shop" data-filter="Sarees">Sarees</a><a href="#shop" data-filter="Western wear">Western
+                wear</a><a href="#kidswear">Kidswear</a><a href="#innerwear">Innerwear <em>NEW</em></a></nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-photo"></div>
+            <div class="hero-content">
+                <div class="eyebrow">THE VINAYAK EDIT</div>
+                <h1>For every day.<br>For every <i>you.</i></h1>
+                <p>From your favourite everyday kurta to a saree<br class="desktop"> worth celebrating. Find your kind
+                    of beautiful.</p><a class="btn" href="#shop">Explore the collection <span>↗</span></a>
+                <p class="hero-script">Tradition, with room to be yourself.</p>
+            </div>
+            <div class="hero-bottom"><span>01 / THE EVERYDAY OCCASION</span><span>SCROLL TO DISCOVER ↓</span></div>
+        </section>
+        <div class="ticker"><span>WOMEN'S WARDROBE ✦</span><span>LITTLE ONES, BIG STYLE ✦</span><span>EVERYDAY
+                ESSENTIALS ✦</span><span>VINAYAK COLLECTION</span></div>
+        <section class="categories wrap" id="categories">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">A WARDROBE FULL OF POSSIBILITIES</div>
+                    <h2>What feels like <i>you?</i></h2>
+                </div><a href="#shop" class="underlink">Discover all styles ↗</a>
+            </div>
+            <div class="category-row" id="categoryRow"></div>
+        </section>
+        <section class="shop wrap" id="shop">
+            <div class="section-heading shop-heading">
+                <div>
+                    <div class="eyebrow">THE EVERYDAY EDIT</div>
+                    <h2>Small details. <i>Beautiful days.</i></h2>
+                </div><label class="sort-label">Sort by <select id="sort">
+                        <option value="featured">Featured</option>
+                        <option value="low">Price: low to high</option>
+                        <option value="high">Price: high to low</option>
+                        <option value="name">Name</option>
+                    </select></label>
+            </div>
+            <div class="filters" id="filters"></div>
+            <div class="shop-meta"><span id="resultsCount">11 styles · All styles</span><span>Illustrative collection ·
+                    sample prices & imagery</span></div>
+            <div class="product-grid" id="products"></div>
+        </section>
+        <section class="innerwear" id="innerwear">
+            <div class="wrap">
+                <div class="inner-heading">
+                    <div>
+                        <div class="eyebrow">COMFORT STARTS HERE</div>
+                        <h2>Your everyday,<br><i>underneath it all.</i></h2>
+                    </div>
+                    <div>
+                        <p>Simple shapes. Soft shades. A thoughtful edit of bras, briefs, camisoles and matching sets.
+                        </p><a class="underlink" href="#shop" data-filter="Innerwear">Explore women's innerwear ↗</a>
+                    </div>
+                </div>
+                <div class="product-grid" id="innerProducts"></div>
+                <p class="disclaimer">Concept products shown. Confirm fabrics, sizing, availability and prices with the
+                    store.</p>
+            </div>
+        </section>
+        <section class="kidswear wrap" id="kidswear">
+            <div class="kids-image"><img src="/static/assets/kidswear.png"
+                    alt="Peach floral children's dress and cardigan">
+            </div>
+            <div class="kids-copy">
+                <div class="eyebrow">FOR THEIR LITTLE WORLD</div>
+                <h2>Little outfits.<br><i>Lovely memories.</i></h2>
+                <p>A playful corner of the collection for your little ones. Discover sweet colours and easy everyday
+                    looks.</p><a class="btn" href="#shop" data-filter="Kidswear">Discover kidswear ↗</a>
+            </div>
+        </section>
+        <section class="inspiration wrap">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">COLOUR, CRAFT & CELEBRATION</div>
+                    <h2>A little <i>inspiration.</i></h2>
+                    <p class="muted">Supplied style references. Original brand credits retained; these are not Vinayak
+                        product listings.</p>
+                </div>
+                <div class="arrows"><button id="prevInspiration" aria-label="Previous inspiration">←</button><button
+                        id="nextInspiration" aria-label="Next inspiration">→</button></div>
+            </div>
+            <div class="inspiration-track" id="inspirationTrack">
+                <figure><img src="/static/assets/inspiration-1.png" alt="Ethnic fashion editorial inspiration">
+                    <figcaption>STYLE REFERENCE 01 ↗</figcaption>
+                </figure>
+                <figure><img src="/static/assets/inspiration-2.png" alt="Traditional fashion editorial inspiration">
+                    <figcaption>STYLE REFERENCE 02 ↗</figcaption>
+                </figure>
+                <figure><img src="/static/assets/inspiration-3.png" alt="Luxury fashion editorial inspiration">
+                    <figcaption>STYLE REFERENCE 03 ↗</figcaption>
+                </figure>
+                <figure><img src="/static/assets/inspiration-4.png" alt="Fashion campaign inspiration">
+                    <figcaption>STYLE REFERENCE 04 ↗</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="story" id="story">
+            <div class="eyebrow">WELCOME TO VINAYAK COLLECTION</div>
+            <h2>Many moods.<br><i>One beautiful wardrobe.</i></h2>
+            <p>Ethnic favourites, contemporary co-ords, relaxed nightwear and little outfits for little ones.<br>Vinayak
+                Collection brings women's and kids' fashion together in one place.</p><a class="underlink"
+                href="https://instagram.com/" target="_blank" rel="noopener">Meet us on Instagram ↗</a>
+        </section>
+        <section class="contact wrap">
+            <div>
+                <div class="eyebrow">LET'S FIND YOUR NEXT FAVOURITE</div>
+                <h2>Something caught your eye?</h2>
+            </div><a class="btn" href="https://instagram.com/" target="_blank" rel="noopener">Message us on Instagram
+                ↗</a>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap footer-columns">
+            <div class="footer-brand">VINAYAK<small>COLLECTION</small></div>
+            <div><b>Explore</b><a href="#shop" data-filter="Kurti sets">Kurti sets</a><a href="#shop"
+                    data-filter="Co-ord sets">Co-ord sets</a><a href="#shop" data-filter="Sarees">Sarees</a></div>
+            <div><b>Everyday essentials</b><a href="#shop" data-filter="Nightwear">Nightwear</a><a
+                    href="#innerwear">Women's innerwear</a><a href="#kidswear">Kidswear</a></div>
+            <div><b>Stay connected</b><a href="https://instagram.com/" target="_blank" rel="noopener">@vinayakcollection
+                    ↗</a>
+                <p>Ask the store about availability, sizing, delivery and returns.</p>
+            </div>
+        </div>
+        <div class="footer-bottom wrap"><span>© 2026 Vinayak Collection</span><span>Catalogue preview · Online checkout
+                not connected</span></div>
+    </footer>
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="drawer" id="drawer" aria-label="Shopping panel" aria-hidden="true">
+        <div class="drawer-head">
+            <h3 id="drawerTitle">Your bag</h3><button id="closeDrawer" aria-label="Close">✕</button>
+        </div>
+        <div id="drawerContent"></div>
+    </aside>
+    <div class="modal" id="sizeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><button
+            class="modal-close" id="closeModal" aria-label="Close">✕</button><img id="modalImage" alt="">
+        <div class="modal-info">
+            <div class="eyebrow" id="modalCategory"></div>
+            <h3 id="modalTitle"></h3>
+            <p id="modalPrice"></p>
+            <p>Select a size</p>
+            <div class="size-options" id="sizeOptions"></div><button class="btn" id="addToBag">Add to
+                bag</button><small>Demo shopping bag only. Checkout is not connected.</small>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
